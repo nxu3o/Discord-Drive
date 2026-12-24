@@ -1,0 +1,253 @@
+/* Keep file actions visible when the available content width is limited. */
+.file-table .item-actions { flex-wrap: wrap; min-width: 0; }
+.file-table .item-actions button { white-space: nowrap; }
+.item-name { overflow-wrap: anywhere; }
+.breadcrumbs { min-width: 0; overflow-wrap: anywhere; }
+.path-nav { min-width: 0; }
+
+@media (min-width: 851px) and (max-width: 1300px) {
+  .file-table .table-head, .file-table .item {
+    grid-template-columns: minmax(0, 2fr) minmax(55px, .6fr) minmax(95px, 1fr) minmax(120px, 1.5fr);
+  }
+}
+
+@media (max-width: 850px) {
+  .app { flex-direction: column; }
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    padding: 14px max(16px, env(safe-area-inset-left));
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .sidebar .brand { margin: 0; padding: 0; }
+  .sidebar .brand-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .sidebar .side-caption { display: none; }
+  .sidebar nav { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
+  .sidebar .nav { width: auto; padding: 9px 10px; gap: 6px; }
+  .sidebar .nav svg { width: 18px; height: 18px; }
+  .sidebar { position: relative; }
+  .sidebar .side-bottom {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 12px 0 0;
+    padding: 10px 0 0;
+    border: 0;
+    border-top: 1px solid #ffffff20;
+  }
+  .sidebar .storage-label { display: flex; min-width: 0; overflow-wrap: anywhere; }
+  .sidebar .side-bottom p { display: block; margin: 0; }
+  .sidebar .side-bottom .nav { grid-column: 2; grid-row: 1 / 3; }
+  .main { padding: 24px 20px 40px; }
+  .page-header { flex-direction: column; align-items: stretch; gap: 16px; margin-bottom: 22px; }
+  .header-actions { width: 100%; gap: 8px; }
+  .search-wrap { flex: 1 1 180px; min-width: 0; }
+  .search { width: 100%; }
+  .drop-art { display: none; }
+  .dropzone { min-height: 100px; padding: 18px; gap: 12px; }
+  .workspace > .dropzone { margin-bottom: 20px; }
+  .drop-copy b { font-size: 16px; }
+  .file-table .table-head { display: none; }
+  .file-table .item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding: 14px 16px;
+  }
+  .file-table .file-cell { grid-column: 1 / -1; }
+  .file-table .table-size, .file-table .table-date { grid-row: 2; }
+  .file-table .table-date { grid-column: 2; text-align: right; }
+  .file-table .item-actions { grid-column: 1 / -1; grid-row: 3; margin-top: 5px; gap: 6px; }
+  .file-table .item-actions button { min-height: 36px; padding: 6px 10px; }
+  .item-name { white-space: normal; overflow: visible; }
+}
+
+@media (max-width: 480px) {
+  .main { padding: 20px 12px 32px; }
+  .header-actions .search-wrap { flex-basis: 100%; }
+  .header-actions .secondary, .header-actions .primary { flex: 1; }
+  .sidebar .nav { padding: 8px; font-size: 12px; }
+  .file-table .path-nav { padding: 10px 12px; }
+  .detail-dialog { width: 100vw; padding: 16px; }
+  .detail-meta { grid-template-columns: minmax(75px, 1fr) minmax(0, 2fr); }
+  .chunk-table-wrap { overflow-x: auto; }
+  .chunk-table { min-width: 400px; }
+  .login-body { padding: 12px; }
+  .login-layout { border-radius: 16px; }
+  .login-intro { gap: 8px; padding: 18px; }
+  .intro-copy { transform: none; }
+  .intro-copy h2 { font-size: 21px; margin: 8px 0; }
+  .intro-copy p { margin: 6px 0; }
+  .login-layout .login-card { padding: 22px 18px; }
+  .login-layout input { font-size: 16px; }
+}
+
+
+/* Desktop: identical column tracks for headings and file/folder rows. */
+@media (min-width: 851px) {
+  .file-table .table-head,
+  .file-table .item {
+    grid-template-columns: minmax(0, 1fr) 82px 166px 310px !important;
+    column-gap: 10px !important;
+    align-items: center;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .file-table .table-head > span,
+  .file-table .table-size,
+  .file-table .table-date { min-width: 0; text-align: left; }
+  .file-table .item-actions {
+    grid-column: 4;
+    display: flex;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 4px;
+    width: 310px;
+    min-width: 310px;
+    white-space: nowrap;
+  }
+  .file-table .item-actions button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 5px 7px !important;
+    font-size: 11px !important;
+  }
+}
+
+
+/* 정렬은 표 머리글의 '작업' 영역 맨 오른쪽에 배치 */
+.file-table .table-head .actions-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  color: var(--muted);
+}
+.file-table .table-head .actions-title {
+  flex: 0 0 auto;
+}
+.file-table .table-head .sort-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #aeb4ca;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.file-table .table-head .sort-select {
+  width: 124px;
+  min-width: 0;
+  max-width: 124px;
+  height: 29px;
+  padding: 0 25px 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background-color: #1c1c1c;
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .16s, background-color .16s, box-shadow .16s;
+}
+.file-table .table-head .sort-select:hover {
+  border-color: #444;
+  background-color: #242424;
+}
+.file-table .table-head .sort-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.file-table .table-head .sort-select option {
+  background: #1c1c1c;
+  color: var(--ink);
+}
+
+@media (max-width: 850px) {
+  /* 모바일에서도 정렬을 숨기지 않고 표 상단 오른쪽에 유지 */
+  .file-table .table-head {
+    display: flex !important;
+    justify-content: flex-end;
+    min-height: 52px;
+    padding: 10px 14px;
+    background: #1d2036;
+  }
+  .file-table .table-head > span:not(.actions-heading) {
+    display: none;
+  }
+  .file-table .table-head .actions-heading {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .file-table .table-head .sort-select {
+    max-width: 132px;
+    width: 132px;
+  }
+}
+
+
+/* 정렬 컨트롤 박스 색상을 파일 목록 헤더와 통일 */
+.file-table .table-head .sort-control {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--muted);
+}
+.file-table .table-head .sort-control .sort-select {
+  background: #292929 !important;
+  border-color: #444 !important;
+  color: #dedede !important;
+}
+.file-table .table-head .sort-control .sort-select:hover {
+  background: #333 !important;
+  border-color: #555 !important;
+}
+.file-table .table-head .sort-control .sort-select:focus-visible {
+  outline: 2px solid #888;
+  outline-offset: 2px;
+}
+
+/* Keep each action in the same column across desktop rows. */
+@media (min-width: 851px) {
+  .file-table .table-head,
+  .file-table .item {
+    grid-template-columns: minmax(0, 1fr) 70px 140px 330px !important;
+  }
+  .file-table .item .item-actions {
+    display: grid;
+    grid-template-columns: 72px 96px 48px 48px 48px;
+    gap: 4px;
+    width: 330px;
+    min-width: 0;
+    align-items: center;
+  }
+  .file-table .item-actions button { width: 100%; padding: 4px 2px !important; }
+  .file-table .item-actions .preview-action { grid-column: 1; }
+  .file-table .item-actions .download-action { grid-column: 2; }
+  .file-table .item-actions button[title="이름 변경"] { grid-column: 3; }
+  .file-table .item-actions button[title="파일 이동"],
+  .file-table .item-actions button[title="폴더 이동"] { grid-column: 4; }
+  .file-table .item-actions .delete-action { grid-column: 5; }
+  .file-table .item-actions button { grid-row: 1; }
+}
+@media (max-width: 850px) {
+  .file-table .item .item-actions {
+    display: flex;
+    flex-wrap: wrap !important;
+    min-width: 0;
+    width: auto;
+    gap: 6px;
+  }
+}

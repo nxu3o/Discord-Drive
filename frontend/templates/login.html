@@ -1,0 +1,152 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Discord Drive 로그인</title>
+<style>
+* { box-sizing:border-box; }
+:root {
+  color-scheme:dark;
+  --bg:#0d0d13; --panel:#191922; --input:#111118;
+  --line:#30303e; --text:#f0eef7; --muted:#a5a1b4; --accent:#854bfa;
+  font-family:"Segoe UI","Malgun Gothic",system-ui,sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme:light;
+  --bg:#f3f1fa; --panel:#fff; --input:#f8f7fc;
+  --line:#dedbe9; --text:#252236; --muted:#625c76; --accent:#7040dd;
+}
+body {
+  margin:0; min-height:100vh; min-height:100dvh;
+  display:flex; align-items:center; justify-content:center; padding:24px;
+  background:radial-gradient(ellipse at 20% 10%,#7543bd33,transparent 55%),var(--bg);
+  color:var(--text);
+}
+body > script { display:none; }
+.login-layout {
+  width:min(900px,100%); display:grid; grid-template-columns:1fr 1fr;
+  overflow:hidden; border:1px solid var(--line); border-radius:24px;
+  background:var(--panel); box-shadow:0 20px 70px #0003;
+}
+.login-intro {
+  min-height:480px; padding:32px; display:flex; flex-direction:column;
+  justify-content:space-between; overflow:hidden; color:#fff;
+  background:linear-gradient(145deg,#382460,#191526 80%);
+}
+.brand { display:flex; align-items:center; gap:12px; font-weight:700; font-size:20px; }
+.brand-icon {
+  display:grid; place-items:center; width:42px; height:42px; border-radius:13px;
+  background:linear-gradient(145deg,#a77cff,#7138e5);
+}
+.brand-icon svg { width:26px; height:26px; fill:none; stroke:white; stroke-width:1.8; stroke-linejoin:round; }
+.eyebrow { color:#a67cff; font-size:11px; letter-spacing:2px; font-weight:700; }
+.intro-copy h2 { font-size:clamp(26px,3vw,38px); line-height:1.3; letter-spacing:-1.5px; margin:12px 0; }
+.intro-copy { transform:translateY(-20px); }
+.intro-copy p { color:#c8bddf; }
+.login-illustration { height:105px; position:relative; margin-top:25px; }
+.login-illustration i {
+  position:absolute; width:95px; height:75px; top:15px; left:20px;
+  border:1px solid #ffffff55; border-radius:15px;
+  background:linear-gradient(145deg,#b18bff,#6940bd); transform:rotate(-14deg);
+}
+.login-illustration i:nth-child(2) { left:75px; top:5px; transform:rotate(5deg); }
+.login-illustration i:nth-child(3) { left:130px; top:18px; transform:rotate(18deg); }
+.login-card { position:relative; padding:76px 36px 36px; min-width:0; }
+#loginTheme {
+  position:absolute; top:20px; right:22px; padding:7px 11px;
+  background:var(--input); color:var(--text); border:1px solid var(--line); border-radius:9px; cursor:pointer;
+}
+h1 { margin:8px 0; font-size:32px; letter-spacing:-1.3px; }
+.muted { color:var(--muted); line-height:1.6; margin:0 0 22px; }
+label { display:block; font-size:14px; font-weight:600; margin-top:17px; }
+input, button { font:inherit; }
+input {
+  display:block; width:100%; margin-top:7px; padding:13px;
+  background:var(--input); color:var(--text); border:1px solid var(--line); border-radius:10px;
+}
+.password-wrap { position:relative; }
+.password-wrap input { padding-right:48px; }
+.password-toggle {
+  position:absolute; right:10px; top:calc(50%); transform:translateY(-50%);
+  display:grid; place-items:center; width:32px; height:32px; padding:0;
+  border:0; border-radius:7px; background:transparent; color:var(--muted);
+  cursor:pointer;
+}
+.password-toggle:hover { color:var(--text); background:var(--line); }
+.password-toggle svg { width:19px; height:19px; fill:none; stroke:currentColor;
+  stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.primary {
+  width:100%; margin-top:24px; padding:13px; border:0; border-radius:10px;
+  background:var(--accent); color:white; font-weight:700; cursor:pointer;
+}
+button:focus-visible,input:focus-visible { outline:3px solid #a67cff; outline-offset:2px; }
+.error { color:#ef718b; font-size:14px; }
+.error:empty { display:none; }
+@media(max-width:700px) {
+  .login-layout { max-width:440px; grid-template-columns:1fr; }
+  .login-intro { min-height:auto; padding:22px; gap:20px; }
+  .intro-copy h2 { font-size:24px; }
+  .login-illustration { display:none; }
+  .login-card { padding:64px 22px 24px; }
+}
+
+</style>
+<link rel="stylesheet" href="/static/css/responsive.css">
+</head>
+<body class="login-body">
+<main class="login-layout">
+<section class="login-intro">
+  <div class="brand"><span class="brand-icon"><svg viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.6-10A7 7 0 0 1 20 10a4 4 0 0 1-1 8Z"/></svg></span><span>Discord Drive</span></div>
+  <div class="intro-copy">
+    <div class="eyebrow">PERSONAL CLOUD</div>
+    <h2>나의 파일을 위한<br>디스코드 개인 클라우드</h2>
+    <p>파일과 폴더를 한곳에서 관리하세요.</p>
+    <div class="login-illustration" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</section>
+<section class="login-card">
+  <div class="eyebrow">PERSONAL CLOUD</div>
+  <h1>로그인</h1>
+  <p class="muted">드라이브에 접속하려면 계정 정보를 입력하세요.</p>
+  <form id="loginForm">
+    <label>아이디<input name="username" autocomplete="username" required></label>
+    <label>비밀번호
+      <div class="password-wrap">
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button class="password-toggle" id="togglePassword" type="button"
+          aria-label="비밀번호 표시" aria-pressed="false" title="비밀번호 표시">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+    </label>
+    <button class="primary" type="submit">로그인</button>
+    <p id="error" class="error" role="alert"></p>
+  </form>
+</section>
+</main>
+<script>
+document.documentElement.dataset.theme='dark';
+
+const passwordInput = document.querySelector('#password');
+const togglePassword = document.querySelector('#togglePassword');
+
+togglePassword.addEventListener('click', () => {
+  const isVisible = passwordInput.type === 'text';
+  passwordInput.type = isVisible ? 'password' : 'text';
+  togglePassword.setAttribute('aria-pressed', String(!isVisible));
+  togglePassword.setAttribute('aria-label', isVisible ? '비밀번호 표시' : '비밀번호 숨기기');
+  togglePassword.title = isVisible ? '비밀번호 표시' : '비밀번호 숨기기';
+});
+
+document.querySelector('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);
+const r=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:f.get('username'),password:f.get('password')})});
+const d=await r.json();if(r.ok)location.href='/';else document.querySelector('#error').textContent=d.error||'로그인 실패';});
+</script>
+</body>
+</html>
+
+

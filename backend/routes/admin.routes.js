@@ -1,0 +1,6 @@
+'use strict';
+module.exports=function registerAdminRoutes(app,ctx){
+ const {db,auth,owner,isAdmin,fail,asyncRoute,refsFor,getChannel}=ctx;
+app.post('/api/integrity/check',auth,asyncRoute(async(req,res)=>{const rows=isAdmin(req)?db.prepare('SELECT * FROM files WHERE deleted_at IS NULL ORDER BY id').all():db.prepare('SELECT * FROM files WHERE owner_id=? AND deleted_at IS NULL ORDER BY id').all(owner(req));const counts={available:0,missing:0,unknown:0},updates=[];for(const row of rows){let state='available';for(const ref of refsFor(row)){try{const ch=await getChannel(ref.channel_id);const msg=await ch.messages.fetch(ref.message_id);if(!msg.attachments.size){state='missing';break;}}catch(e){if(e.code===10008||e.code===10003){state='missing';break;}state='unknown';}}counts[state]++;updates.push(state,row.id);}const update=db.prepare('UPDATE files SET status=?,integrity_checked_at=CURRENT_TIMESTAMP,updated_at=CURRENT_TIMESTAMP WHERE id=?');const tx=db.transaction(()=>{for(let i=0;i<updates.length;i+=2)update.run(updates[i],updates[i+1]);});tx();res.json({ok:true,checked:rows.length,...counts});}));
+app.delete('/api/admin/missing',auth,(req,res)=>{if(!isAdmin(req))return fail(res,'관리자 권한이 필요합니다.',403);const r=db.prepare("DELETE FROM files WHERE status='missing' AND deleted_at IS NULL").run();res.json({ok:true,deleted:r.changes});});
+};
