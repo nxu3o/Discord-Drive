@@ -1,4 +1,4 @@
-![Discord Drive](assets/readme-banner.webp)
+![Discord Drive](assets/discord-drive.webp)
 
 # Discord Drive
 
