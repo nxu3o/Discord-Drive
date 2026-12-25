@@ -1,4 +1,4 @@
-![Discord Drive](assets/discord-drive.webp)
+<img src="assets/discord-drive.webp" alt="Discord Drive" width="600">
 
 # Discord Drive
 
