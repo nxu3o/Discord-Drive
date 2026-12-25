@@ -1,3 +1,5 @@
+![Discord Drive](assets/readme-banner.webp)
+
 # Discord Drive
 
 [한국어 README](README_KO.md)

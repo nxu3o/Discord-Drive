@@ -1,3 +1,5 @@
+![Discord Drive](assets/discord-drive.webp)
+
 # Discord Drive
 
 [English README](README.md)
