@@ -1,128 +1,210 @@
 # Discord Drive
 
-[한국어](#한국어) | [English](#english)
+[한국어 README](README_KO.md)
 
-## 한국어
+A self-hosted personal cloud drive that stores files as Discord message attachments.
 
-Discord 채널의 첨부파일을 저장소로 활용하는 자체 호스팅 파일 관리자입니다. 파일 메타데이터와 폴더 정보는 SQLite에 저장하고, 파일 데이터는 Discord 봇을 통해 업로드·다운로드합니다.
+## Overview
 
-> **주의:** Discord는 전용 파일 저장 서비스가 아닙니다. Discord의 이용약관·API 제한·첨부파일 정책을 준수하고, 중요한 데이터는 별도 백업하세요.
+Discord Drive is a web-based file manager built with Node.js, Express, SQLite, and discord.js. Each configured user has a separate Discord text channel for file storage. File metadata and folder information are stored locally in SQLite, while file contents are uploaded to Discord as message attachments.
 
-### 주요 기능
-- 다중 사용자 로그인 및 관리자 계정 설정
-- 폴더 생성·탐색 및 파일 관리
-- Discord 첨부파일 업로드·다운로드
-- 대용량 파일 분할 업로드 및 이어받기
-- 파일 검색, 휴지통 및 복구
-- 이미지·PDF·텍스트 등 브라우저 지원 형식 미리보기
-- SQLite 기반 메타데이터 저장
+## Features
 
-### 요구 사항
-- Node.js 20 이상
+- Multi-user login with per-user storage channels
+- File and folder management
+- Chunked upload sessions
+- File download and preview for supported formats
+- Folder download as a ZIP archive
+- Rename and move files or folders
+- Recently updated files and sorting
+- Trash, restore, and permanent deletion
+- SHA-256 file hashes and storage integrity checks
+- Administrator controls for integrity checks and missing-file cleanup
+- Session-based login with signed cookies
+- Login attempt rate limiting and request security headers
+- Responsive interface
+
+## Requirements
+
+- Node.js 20 or later
 - npm
-- Discord 봇과 봇이 접근할 수 있는 텍스트 채널
+- A Discord bot and a Discord server with text channels
 
-### 설치
+## Installation
+
+1. Clone or download this repository.
+
+   ```bash
+   git clone <repository-url>
+   cd discord-drive
+   ```
+
+2. Install dependencies.
+
+   ```bash
+   npm install
+   ```
+
+3. Create your environment file.
+
+   ```bash
+   cp .env.example .env
+   ```
+
+4. Edit `.env` and configure your Discord bot token, user accounts, channel IDs, and session secret. See [Environment Variables](#environment-variables).
+
+5. Start the application.
+
+   ```bash
+   npm start
+   ```
+
+6. Open `http://127.0.0.1:5000` (or the host and port you configured) in your browser.
+
+## Setup
+
+### 1. Prepare Discord
+
+- Create a Discord application and bot in the Discord Developer Portal.
+- Invite the bot to your server.
+- Create one text channel for each configured user.
+- Enable the bot's access to those channels with permission to view channels, send messages, read message history, and attach files.
+- Copy the bot token and each channel ID for the environment configuration.
+
+### 2. Configure the application
+
+- Copy `.env.example` to `.env`.
+- Set `DISCORD_BOT_TOKEN`.
+- Configure at least one complete `USER_1_USERNAME`, `USER_1_PASSWORD`, and `USER_1_CHANNEL_ID` group.
+- Set `ADMIN_USERS` to the usernames that should have administrator access.
+- Replace `SESSION_SECRET` with a random secret containing at least 32 characters.
+- Review the host, port, upload limits, and optional HTTPS settings.
+
+### 3. Install and launch
+
 ```bash
-git clone <YOUR_REPOSITORY_URL>
-cd discord-drive
 npm install
-cp .env.example .env
-```
-
-`.env`를 열고 다음 항목을 설정하세요.
-
-| 변수 | 설명 |
-|---|---|
-| `DISCORD_BOT_TOKEN` | Discord 봇 토큰 |
-| `USER_1_USERNAME` | 첫 번째 사용자 아이디 |
-| `USER_1_PASSWORD` | 첫 번째 사용자 비밀번호 (5자 이상) |
-| `USER_1_CHANNEL_ID` | 해당 사용자의 Discord 저장 채널 ID |
-| `ADMIN_USERS` | 관리자 아이디 목록 (쉼표 구분) |
-| `SESSION_SECRET` | 32자 이상의 무작위 세션 비밀값 |
-| `PORT` | 웹 서버 포트 (기본 5000) |
-| `DATABASE_PATH` | SQLite 파일 경로 |
-
-사용자를 추가하려면 `USER_2_USERNAME`, `USER_2_PASSWORD`, `USER_2_CHANNEL_ID`처럼 번호를 늘려 설정하세요. 각 사용자의 Discord 봇은 지정한 채널에서 채널 보기, 메시지 보내기, 파일 첨부 권한이 있어야 합니다.
-
-세션 비밀값은 안전한 난수로 생성하세요. 예: `openssl rand -hex 32`
-
-### 실행
-```bash
 npm start
 ```
-개발 모드:
-```bash
-npm run dev
-```
-기본 주소는 `http://127.0.0.1:5000`입니다.
 
-### 배포 및 보안
-- `.env`, 봇 토큰, 비밀번호, 개인키, 실제 데이터베이스를 Git에 커밋하지 마세요.
-- 인터넷에 공개할 때는 HTTPS를 적용하고 `COOKIE_SECURE=1`로 설정하세요.
-- 운영 환경에서는 Nginx 또는 Caddy 같은 리버스 프록시를 사용하는 것을 권장합니다.
-- SQLite 데이터베이스를 정기적으로 백업하고 복원도 테스트하세요.
-- 현재 로그인 시도 제한은 프로세스 메모리 기반입니다. 여러 워커를 사용하는 배포에서는 Redis 등 공유 저장소 기반 제한으로 교체해야 합니다.
-- 기본 세션 저장소는 Express 메모리 저장소입니다. 운영 환경에서는 Redis 또는 영속 세션 저장소로 교체하세요.
-- Discord 봇 토큰이 유출되면 Discord Developer Portal에서 즉시 재발급하세요.
+Open the configured address in a browser. The SQLite database and its tables are initialized by the application when it starts.
 
-### 프로젝트 구조
+For local development, use `npm run dev`.
+
+## Discord Setup
+
+1. Create an application and bot in the Discord Developer Portal.
+2. Add the bot to your Discord server.
+3. Create a text channel for each configured user.
+4. Copy the bot token into `DISCORD_BOT_TOKEN`.
+5. Copy each storage channel ID into the matching `USER_n_CHANNEL_ID` variable.
+6. Make sure the bot can view the storage channels, send messages, view message history, and attach files.
+
+The bot uses the Discord `Guilds` intent and accesses the configured channels through the Discord API.
+
+## Environment Variables
+
+| Variable | Description |
+| --- | --- |
+| `DISCORD_BOT_TOKEN` | Discord bot token |
+| `USER_1_USERNAME` | First account username |
+| `USER_1_PASSWORD` | First account password (at least 5 characters) |
+| `USER_1_CHANNEL_ID` | Storage text channel ID for the first account |
+| `USER_2_USERNAME`, `USER_2_PASSWORD`, `USER_2_CHANNEL_ID` | Optional additional account; continue with `USER_3_*`, etc. |
+| `ADMIN_USERS` | Comma-separated administrator usernames |
+| `SESSION_SECRET` | Cookie-session signing secret; at least 32 characters |
+| `HOST` | Bind address; defaults to `127.0.0.1` |
+| `PORT` | Port; defaults to `5000` |
+| `COOKIE_SECURE` | Set to `1` when using HTTPS cookies |
+| `DATABASE_PATH` | SQLite database path; defaults to `data/discord_drive.db` |
+| `MAX_UPLOAD_BYTES` | Maximum upload size in bytes; defaults to 1 GiB |
+| `UPLOAD_CHUNK_BYTES` | Upload chunk size in bytes |
+| `DISCORD_MAX_ATTACHMENT_BYTES` | Maximum attachment chunk size in bytes |
+| `LOGIN_WINDOW_SECONDS` | Login rate-limit window |
+| `LOGIN_MAX_ATTEMPTS` | Maximum login attempts per window |
+| `SSL_ENABLED` | Set to `1` to enable direct HTTPS |
+| `SSL_CERT_FILE` | TLS certificate path |
+| `SSL_KEY_FILE` | TLS private key path |
+
+At least one complete `USER_1_*` account configuration is required. The first configured account is used as the owner for legacy records without an owner ID. `ADMIN_USERS` controls administrator access; include the relevant usernames.
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm start` | Start the server |
+| `npm run dev` | Start with Node.js watch mode |
+
+## Project Structure
+
 ```text
 .
+├── .env.example                         # Example environment configuration
+├── package.json                         # Project metadata, dependencies, and scripts
+├── server.js                            # HTTP/HTTPS server entry point and shutdown handling
 ├── backend/
+│   ├── app.js                            # Express app setup and module registration
 │   ├── config/
+│   │   └── index.js                      # Environment and user configuration loader
 │   ├── database/
+│   │   └── index.js                      # SQLite connection, schema, migrations, and triggers
 │   ├── middleware/
+│   │   ├── auth.js                       # Authentication, ownership, and admin checks
+│   │   └── requestSecurity.js            # Security headers and request validation
 │   ├── routes/
-│   ├── services/
-│   └── app.js
-├── frontend/
-│   ├── static/
-│   └── templates/
+│   │   ├── admin.routes.js               # Integrity checks and administrator endpoints
+│   │   ├── auth.routes.js                # Login, logout, and authenticated page
+│   │   ├── download.routes.js            # Folder ZIP downloads and file previews
+│   │   ├── files.routes.js               # File and folder CRUD, trash, and downloads
+│   │   └── uploads.routes.js             # Chunked upload session endpoints
+│   └── services/
+│       └── discordStorage.js             # Discord bot connection and attachment storage
 ├── data/
-├── .env.example
-├── package.json
-└── server.js
+│   └── .gitkeep                          # Keeps the runtime data directory in Git
+└── frontend/
+    ├── static/
+    │   ├── css/
+    │   │   ├── login.css                 # Login page styles
+    │   │   ├── responsive.css            # Responsive layout styles
+    │   │   └── style.css                 # Main drive interface styles
+    │   └── js/
+    │       └── app.js                    # Drive UI, API calls, uploads, and previews
+    └── templates/
+        ├── index.html                    # Main file manager page
+        └── login.html                    # Login page
 ```
 
-### 라이선스
-MIT License. 자세한 내용은 [LICENSE](LICENSE)를 확인하세요.
+## Usage
 
-### 기여
-버그 제보와 개선 제안은 GitHub Issues 및 Pull Requests로 환영합니다. 자세한 내용은 [CONTRIBUTING.md](CONTRIBUTING.md)를 참고하세요.
+1. Open the application URL and sign in with a username and password configured in `.env`.
+2. Use **New Folder** to create folders and navigate into them from the file list.
+3. Select **Upload** to choose files, or **Folder Upload** to select a directory. You can also drag and drop files or folders into the upload area.
+4. Use the search field to find files. Change the sort selector to sort by name or modification date.
+5. Use the file actions to download, preview supported files, view file details, rename, move, or send files to the trash.
+6. Open **Recent Files** to see recently updated files.
+7. Open **Trash** to restore deleted files or permanently remove their database records.
+8. Use **File Integrity Check** to verify stored file references and content. The administrator-only cleanup action is available to administrators when applicable.
+9. Select **Log out** when you finish.
 
-## English
+Each account only sees and manages its own files and folders. Keep the SQLite database backed up because it stores the references needed to retrieve file attachments from Discord.
 
-A self-hosted file manager that uses Discord channel attachments for file storage. Metadata and folder information are stored in SQLite, while a Discord bot handles file uploads and downloads.
+## Data and Storage
 
-**Important:** Discord is not a dedicated file-storage service. Follow Discord's Terms and API limits, and keep independent backups of important data.
+- `data/discord_drive.db` stores file metadata, folders, upload sessions, and upload-part information.
+- File contents are stored as Discord message attachments in each user's configured channel.
+- Large files are split into attachment-sized parts. The database records the Discord message references needed to retrieve them.
+- SHA-256 hashes are recorded for file integrity verification.
+- Deleting a file moves it to the trash. Permanently deleting it from the trash removes its database record; it does not describe a Discord message cleanup operation.
 
-### Features
-- Multi-user login and administrator configuration
-- Folder and file management
-- Discord attachment uploads and downloads
-- Chunked uploads with resumable sessions
-- Search, trash, and restore
-- Browser-based previews for supported image, PDF, and text formats
-- SQLite metadata storage
+## Security Notes
 
-### Requirements
-- Node.js 20+
-- npm
-- A Discord bot and text channels accessible to that bot
+- Never commit `.env` or share your Discord bot token, account passwords, or session secret.
+- Use a unique, randomly generated `SESSION_SECRET` with at least 32 characters.
+- Use HTTPS in production. If TLS terminates at a reverse proxy, configure `COOKIE_SECURE=1` and set the proxy up securely.
+- Restrict access to the Discord storage channels and grant the bot only the permissions it needs.
+- Back up the SQLite database. The database contains the references required to retrieve files from Discord.
+- Discord is being used as the file storage backend; availability and applicable upload limits depend on Discord.
 
-### Quick start
-```bash
-git clone <YOUR_REPOSITORY_URL>
-cd discord-drive
-npm install
-cp .env.example .env
-```
-Configure `.env` with your Discord bot token, user credentials, channel IDs, and a random `SESSION_SECRET` of at least 32 characters. Add more users with `USER_2_*`, `USER_3_*`, and so on.
+## License
 
-```bash
-npm start
-```
-Open `http://127.0.0.1:5000`.
-
-See the Korean documentation above for deployment and security notes. This project is licensed under the MIT License.
+This project is licensed under the MIT License, as declared in `package.json`.
